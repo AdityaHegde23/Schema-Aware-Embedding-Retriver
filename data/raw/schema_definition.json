@@ -1,0 +1,367 @@
+{
+  "tables": {
+    "customers": {
+      "description": "Customer information and demographics",
+      "columns": {
+        "customer_id": {
+          "type": "integer",
+          "description": "Unique customer identifier",
+          "is_primary_key": true,
+          "cardinality": 10000,
+          "null_percentage": 0
+        },
+        "email": {
+          "type": "string",
+          "description": "Customer email address",
+          "is_unique": true,
+          "cardinality": 10000,
+          "null_percentage": 0,
+          "avg_length": 25
+        },
+        "first_name": {
+          "type": "string", 
+          "description": "Customer first name",
+          "cardinality": 2500,
+          "null_percentage": 0,
+          "avg_length": 8
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Customer last name", 
+          "cardinality": 5000,
+          "null_percentage": 0,
+          "avg_length": 10
+        },
+        "registration_date": {
+          "type": "date",
+          "description": "Date when customer registered",
+          "min_value": "2020-01-01",
+          "max_value": "2024-12-01",
+          "null_percentage": 0
+        },
+        "age": {
+          "type": "integer",
+          "description": "Customer age in years",
+          "min_value": 18,
+          "max_value": 85,
+          "null_percentage": 5
+        },
+        "city": {
+          "type": "string",
+          "description": "Customer city of residence",
+          "cardinality": 500,
+          "null_percentage": 2
+        },
+        "country": {
+          "type": "string", 
+          "description": "Customer country of residence",
+          "cardinality": 25,
+          "null_percentage": 1
+        }
+      }
+    },
+    "products": {
+      "description": "Product catalog with pricing and category information",
+      "columns": {
+        "product_id": {
+          "type": "integer",
+          "description": "Unique product identifier",
+          "is_primary_key": true,
+          "cardinality": 1000,
+          "null_percentage": 0
+        },
+        "product_name": {
+          "type": "string",
+          "description": "Product display name",
+          "cardinality": 1000,
+          "null_percentage": 0,
+          "avg_length": 35
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category classification",
+          "cardinality": 15,
+          "null_percentage": 0
+        },
+        "subcategory": {
+          "type": "string",
+          "description": "Product subcategory for detailed classification",
+          "cardinality": 50,
+          "null_percentage": 0
+        },
+        "price": {
+          "type": "decimal",
+          "description": "Current product price in USD",
+          "min_value": 5.99,
+          "max_value": 999.99,
+          "null_percentage": 0
+        },
+        "cost": {
+          "type": "decimal",
+          "description": "Product cost basis for margin calculation",
+          "min_value": 2.50,
+          "max_value": 750.00,
+          "null_percentage": 0
+        },
+        "launch_date": {
+          "type": "date",
+          "description": "Date when product was launched",
+          "min_value": "2018-01-01",
+          "max_value": "2024-11-01",
+          "null_percentage": 0
+        },
+        "is_active": {
+          "type": "boolean",
+          "description": "Whether product is currently available for sale",
+          "null_percentage": 0
+        }
+      }
+    },
+    "orders": {
+      "description": "Customer order transactions and fulfillment details",
+      "columns": {
+        "order_id": {
+          "type": "integer",
+          "description": "Unique order identifier",
+          "is_primary_key": true,
+          "cardinality": 50000,
+          "null_percentage": 0
+        },
+        "customer_id": {
+          "type": "integer",
+          "description": "Customer who placed the order",
+          "is_foreign_key": true,
+          "references": "customers.customer_id",
+          "cardinality": 8500,
+          "null_percentage": 0
+        },
+        "order_date": {
+          "type": "datetime",
+          "description": "Timestamp when order was placed",
+          "min_value": "2020-01-01 00:00:00",
+          "max_value": "2024-12-01 23:59:59",
+          "null_percentage": 0
+        },
+        "total_amount": {
+          "type": "decimal",
+          "description": "Total order value including tax and shipping",
+          "min_value": 10.00,
+          "max_value": 2500.00,
+          "null_percentage": 0
+        },
+        "status": {
+          "type": "string",
+          "description": "Current order status in fulfillment pipeline",
+          "cardinality": 6,
+          "null_percentage": 0,
+          "values": ["pending", "processing", "shipped", "delivered", "cancelled", "returned"]
+        },
+        "shipping_address": {
+          "type": "string",
+          "description": "Delivery address for the order",
+          "cardinality": 35000,
+          "null_percentage": 1
+        },
+        "payment_method": {
+          "type": "string",
+          "description": "Payment method used for the order",
+          "cardinality": 4,
+          "null_percentage": 0,
+          "values": ["credit_card", "debit_card", "paypal", "bank_transfer"]
+        }
+      }
+    },
+    "order_items": {
+      "description": "Individual products within each order with quantities and pricing",
+      "columns": {
+        "order_item_id": {
+          "type": "integer",
+          "description": "Unique identifier for each order line item",
+          "is_primary_key": true,
+          "cardinality": 125000,
+          "null_percentage": 0
+        },
+        "order_id": {
+          "type": "integer",
+          "description": "Order containing this item",
+          "is_foreign_key": true,
+          "references": "orders.order_id",
+          "cardinality": 50000,
+          "null_percentage": 0
+        },
+        "product_id": {
+          "type": "integer",
+          "description": "Product being purchased",
+          "is_foreign_key": true,
+          "references": "products.product_id",
+          "cardinality": 950,
+          "null_percentage": 0
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Number of units purchased",
+          "min_value": 1,
+          "max_value": 10,
+          "null_percentage": 0
+        },
+        "unit_price": {
+          "type": "decimal",
+          "description": "Price per unit at time of purchase",
+          "min_value": 5.99,
+          "max_value": 999.99,
+          "null_percentage": 0
+        },
+        "discount_amount": {
+          "type": "decimal",
+          "description": "Discount applied to this line item",
+          "min_value": 0.00,
+          "max_value": 200.00,
+          "null_percentage": 60
+        }
+      }
+    },
+    "marketing_campaigns": {
+      "description": "Marketing campaign performance and customer engagement tracking",
+      "columns": {
+        "campaign_id": {
+          "type": "integer",
+          "description": "Unique campaign identifier",
+          "is_primary_key": true,
+          "cardinality": 150,
+          "null_percentage": 0
+        },
+        "campaign_name": {
+          "type": "string",
+          "description": "Marketing campaign display name",
+          "cardinality": 150,
+          "null_percentage": 0,
+          "avg_length": 40
+        },
+        "channel": {
+          "type": "string",
+          "description": "Marketing channel used for campaign",
+          "cardinality": 8,
+          "null_percentage": 0,
+          "values": ["email", "social_media", "search_ads", "display_ads", "tv", "radio", "print", "direct_mail"]
+        },
+        "start_date": {
+          "type": "date",
+          "description": "Campaign launch date",
+          "min_value": "2020-01-01",
+          "max_value": "2024-11-01",
+          "null_percentage": 0
+        },
+        "end_date": {
+          "type": "date",
+          "description": "Campaign end date",
+          "min_value": "2020-01-15",
+          "max_value": "2024-12-31",
+          "null_percentage": 5
+        },
+        "budget": {
+          "type": "decimal",
+          "description": "Total campaign budget allocated",
+          "min_value": 1000.00,
+          "max_value": 100000.00,
+          "null_percentage": 0
+        },
+        "target_audience": {
+          "type": "string",
+          "description": "Target customer segment for campaign",
+          "cardinality": 12,
+          "null_percentage": 0
+        },
+        "conversion_rate": {
+          "type": "decimal",
+          "description": "Campaign conversion rate percentage",
+          "min_value": 0.5,
+          "max_value": 15.2,
+          "null_percentage": 10
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "orders",
+      "from_column": "customer_id",
+      "to_table": "customers", 
+      "to_column": "customer_id",
+      "relationship_type": "many_to_one",
+      "description": "Each order belongs to one customer"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "order_id",
+      "to_table": "orders",
+      "to_column": "order_id", 
+      "relationship_type": "many_to_one",
+      "description": "Each order item belongs to one order"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "product_id",
+      "relationship_type": "many_to_one", 
+      "description": "Each order item references one product"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "customer_lifetime_value",
+      "description": "Total revenue generated by a customer over their entire relationship",
+      "calculation": "SUM(orders.total_amount) WHERE orders.customer_id = customer_id",
+      "tables": ["customers", "orders"],
+      "type": "aggregate"
+    },
+    {
+      "name": "average_order_value",
+      "description": "Average monetary value of orders",
+      "calculation": "AVG(orders.total_amount)",
+      "tables": ["orders"],
+      "type": "aggregate"
+    },
+    {
+      "name": "repeat_purchase_rate",
+      "description": "Percentage of customers who made more than one purchase",
+      "calculation": "COUNT(DISTINCT customers.customer_id WHERE order_count > 1) / COUNT(DISTINCT customers.customer_id)",
+      "tables": ["customers", "orders"],
+      "type": "ratio"
+    },
+    {
+      "name": "product_margin",
+      "description": "Profit margin percentage for each product",
+      "calculation": "(products.price - products.cost) / products.price * 100",
+      "tables": ["products"],
+      "type": "calculated"
+    },
+    {
+      "name": "campaign_roi",
+      "description": "Return on investment for marketing campaigns",
+      "calculation": "(revenue_generated - campaign_budget) / campaign_budget * 100",
+      "tables": ["marketing_campaigns", "orders"],
+      "type": "ratio"
+    },
+    {
+      "name": "monthly_active_customers",
+      "description": "Number of unique customers who placed orders in a given month",
+      "calculation": "COUNT(DISTINCT orders.customer_id) WHERE order_date >= start_of_month",
+      "tables": ["orders", "customers"],
+      "type": "time_series"
+    },
+    {
+      "name": "inventory_turnover",
+      "description": "How quickly products are sold and replaced",
+      "calculation": "SUM(order_items.quantity) / AVG(inventory_level)",
+      "tables": ["order_items", "products"],
+      "type": "ratio"
+    }
+  ]
+}
+
+
+
+
+
+

@@ -1,0 +1,59 @@
+PROJECT B - Build a Schema-Aware
+Embedding Retriever
+Goal:
+Create a custom embedding index that understands table schemas, metrics, relationships,
+and column semantics significantly better than a naïve embedding model.
+B1. Task Summary
+You will:
+1. Build embeddings for tables, columns, and metrics using text + structural signals.
+2. Construct a vector index (FAISS, LanceDB, Pinecone, etc.).
+3. Implement a retrieval API that returns relevant metrics, tables, and columns for a
+given natural-language question.
+4. Evaluate retrieval quality.
+B2. Required Components
+1. Toy Semantic Layer
+Create or provide:
+● 3–5 tables (sales, products, customers, marketing)
+● Column metadata
+● Metric definitions
+● Join relationships
+2. Schema-Aware Embedding Design
+Your embedding must combine:
+● Textual column descriptions
+● Value statistics (cardinality, numeric ranges → bucket embeddings)
+● Relational structure (graph embeddings, adjacency encoding)
+● Co-occurrence patterns
+You may design a hybrid encoder like:
+embedding = concat(
+text_encoder(description),
+numeric_stats_encoder(stats),
+graph_encoder(foreign_key_links)
+)
+3. Retriever Service
+Expose a REST endpoint:
+POST /retrieve
+{
+"question": "show me products with low repeat purchase rate"
+}
+Should return ranked:
+● relevant tables
+● relevant columns
+● relevant metrics
+● embedding similarity scores
+4. Evaluation Suite
+Measure:
+● precision@k for column retrieval
+● recall@k over metrics
+● ablation: schema-aware vs vanilla text embeddings
+
+B3. Deliverables
+● Repo
+● README
+● Embedding construction code
+● Vector index
+● API server (FastAPI preferred)
+● Evaluation results
+B4. Bonus (Optional)
+● Build a UI explorer
+● Add approximate nearest neighbor search
+● Add a “metadata summarizer agent” to explain retrieval

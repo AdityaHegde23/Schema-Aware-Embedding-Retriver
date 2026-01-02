@@ -1,0 +1,18 @@
+{
+  "customers": {
+    "total_count": 1000,
+    "avg_age": 51.54677754677755,
+    "countries": 238
+  },
+  "products": {
+    "total_count": 100,
+    "categories": 10,
+    "avg_price": 777.2666,
+    "active_products": "89"
+  },
+  "orders": {
+    "total_count": 5000,
+    "avg_order_value": 1248.8839,
+    "unique_customers": 993
+  }
+}
